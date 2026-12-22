@@ -1,0 +1,17 @@
+:root { color-scheme: light dark; --bg: #f6f1ea; --card: #fff; --ink: #2b211a; --soft: #6d5d50; --line: #d9cdbf; --go: #2f6b45; }
+@media (prefers-color-scheme: dark) { :root { --bg: #1b1613; --card: #28211c; --ink: #f4ece4; --soft: #bfae9f; --line: #4a3e35; --go: #3f8a5b; } }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 16px; background: var(--bg); color: var(--ink); font: 17px/1.45 -apple-system, system-ui, sans-serif; }
+main { width: 100%; max-width: 400px; padding: 28px 24px; border-radius: 24px; background: var(--card); }
+h1 { margin: 0 0 12px; font-size: 28px; }
+h2 { margin: 0 0 8px; font-size: 20px; }
+ul { padding-left: 20px; }
+li { margin: 6px 0; }
+label { display: block; margin: 14px 0 6px; font-weight: 600; }
+input { width: 100%; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: transparent; color: inherit; font: inherit; }
+button { width: 100%; min-height: 50px; margin-top: 18px; border: 0; border-radius: 25px; background: var(--go); color: #fff; font: inherit; font-weight: 600; }
+button.plain { margin-top: 8px; background: transparent; color: var(--ink); }
+button:disabled { opacity: .5; }
+.small, #message { color: var(--soft); font-size: 15px; }
+#who, #where { overflow-wrap: anywhere; }

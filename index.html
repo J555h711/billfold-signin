@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://udxencazadbqyzulnwby.supabase.co; form-action 'none'; base-uri 'none'">
+<title>Billfold sign-in</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Billfold</h1>
+  <p id="message" role="status">Loading…</p>
+  <form id="signin" hidden>
+    <label for="email">Email</label>
+    <input id="email" type="email" autocomplete="username" required>
+    <label for="password">Password</label>
+    <input id="password" type="password" autocomplete="current-password" required>
+    <button type="submit">Sign in</button>
+  </form>
+  <section id="consent" hidden>
+    <h2><span id="app"></span> wants to connect</h2>
+    <p>Signed in as <strong id="who"></strong></p>
+    <ul>
+      <li>It can see your Billfold budget.</li>
+      <li>It can save bank balances and charges into Billfold.</li>
+      <li>It can’t move money, or edit or delete anything else.</li>
+    </ul>
+    <p class="small">You’ll go back to <span id="where"></span></p>
+    <button id="allow" type="button">Allow</button>
+    <button id="deny" type="button" class="plain">Don’t allow</button>
+  </section>
+</main>
+<script src="supabase.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
