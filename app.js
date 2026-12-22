@@ -8,6 +8,7 @@ const $ = (id) => document.getElementById(id);
 
 function show(part, text = "") {
   $("signin").hidden = part !== "signin";
+  $("newpass").hidden = part !== "newpass";
   $("consent").hidden = part !== "consent";
   $("message").textContent = text;
 }
@@ -19,8 +20,19 @@ function goBack(url) {
   location.replace(to.href);
 }
 
+// A password reset email brings the person back here with a one-time key after the "#".
+const link = new URLSearchParams(location.hash.slice(1));
+if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+
 async function start() {
-  if (!request) return show("", "Nothing to approve. To connect, start from Claude: Settings, then Connectors.");
+  if (link.get("error")) return show("signin", "That reset link has expired. Tap Forgot password? for a new one.");
+  if (link.get("type") === "recovery") {
+    const { data, error } = await db.auth.setSession({ access_token: link.get("access_token"), refresh_token: link.get("refresh_token") });
+    if (error) return show("signin", "That reset link has expired. Tap Forgot password? for a new one.");
+    $("newemail").value = data.user.email;
+    return show("newpass", "Choose a new password, at least 12 characters.");
+  }
+  if (!request) return show("signin", "To connect, start from Claude: Settings, then Connectors. Forgot your password? Reset it here.");
   const { data: { user } } = await db.auth.getUser();
   if (!user) return show("signin", "Sign in to continue.");
   const { data, error } = await db.auth.oauth.getAuthorizationDetails(request);
@@ -40,8 +52,28 @@ $("signin").addEventListener("submit", async (event) => {
   const { error } = await db.auth.signInWithPassword({ email: $("email").value, password: $("password").value });
   $("password").value = "";
   button.disabled = false;
+  if (!error && !request) { sessionStorage.clear(); return show("", "Your password works. Now start from Claude: Settings, then Connectors."); }
   if (error) return show("signin", error.status === 400 ? "That email or password isn’t right." : "Couldn’t sign in. Try again.");
   start().catch(broken);
+});
+
+$("forgot").addEventListener("click", async () => {
+  if (!$("email").reportValidity()) return;
+  $("forgot").disabled = true;
+  const { error } = await db.auth.resetPasswordForEmail($("email").value);
+  $("forgot").disabled = false;
+  show("signin", error ? "Couldn’t send the email. Wait a few minutes and try again." : "If that email has a Billfold login, a reset link is on its way.");
+});
+
+$("newpass").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const password = $("password1").value;
+  if (password !== $("password2").value) return show("newpass", "Those don’t match. Try again.");
+  const { error } = await db.auth.updateUser({ password });
+  if (error) return show("newpass", error.code === "same_password" ? "That’s already your password. You can use it to sign in." : "Couldn’t save it: " + error.message);
+  $("newpass").reset();
+  sessionStorage.clear();
+  show("", "Password saved. Go back to Claude and connect Billfold again.");
 });
 
 async function answer(allow) {

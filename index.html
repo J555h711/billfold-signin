@@ -19,6 +19,15 @@
     <label for="password">Password</label>
     <input id="password" type="password" autocomplete="current-password" required>
     <button type="submit">Sign in</button>
+    <button id="forgot" type="button" class="plain">Forgot password?</button>
+  </form>
+  <form id="newpass" hidden>
+    <input type="email" id="newemail" autocomplete="username" hidden>
+    <label for="password1">New password</label>
+    <input id="password1" type="password" autocomplete="new-password" minlength="12" required>
+    <label for="password2">Type it again</label>
+    <input id="password2" type="password" autocomplete="new-password" minlength="12" required>
+    <button type="submit">Save password</button>
   </form>
   <section id="consent" hidden>
     <h2><span id="app"></span> wants to connect</h2>
@@ -34,6 +43,6 @@
   </section>
 </main>
 <script src="supabase.js"></script>
-<script src="app.js"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>
